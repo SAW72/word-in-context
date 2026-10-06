@@ -1,5 +1,5 @@
 /* Word in Context — service worker (app shell + Bible JSON offline cache) */
-const CACHE_VERSION = 'wic-pwa-68';
+const CACHE_VERSION = 'wic-pwa-69';
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 const BIBLE_CACHE = `${CACHE_VERSION}-bible`;
 
@@ -13,7 +13,13 @@ const SHELL_URLS = [
   '/reader.html',
   `/reader.css?v=5`,
   `/reader.js?v=15`,
-  `/share-video.js?v=11`,
+  `/share-video.js?v=12`,
+  `/boot-theme.js?v=1`,
+  `/app.js?v=1`,
+  `/landing.js?v=1`,
+  `/instructions.js?v=1`,
+  `/admin.js?v=1`,
+  `/reader-boot.js?v=1`,
   `/audio-engine.js?v=3`,
   `/voice-picker.js?v=2`,
   `/study-core.js?v=2`,
