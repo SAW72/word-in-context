@@ -1618,19 +1618,34 @@ app.get('/share/:id', (req, res) => {
 
 // Draft plans live under public/data/plans. Block that tree before static
 // so a draft JSON file cannot be fetched or cached as a public asset.
+// Absolute-form targets keep the full URL in req.url, while express.static
+// serves req.path. Percent-decoding runs in a loop so a second or third
+// encoding of the same path still matches this tree.
 function safeDecodeRequestPath(value) {
   return String(value || '').replace(/%([0-9A-Fa-f]{2})/g, (match, hex) => {
     return String.fromCharCode(parseInt(hex, 16));
   });
 }
 
-function normalizedPlansPath(req) {
-  let raw = String((req && (req.originalUrl || req.url)) || '/');
+function decodeRequestPathRepeatedly(value) {
+  let decoded = String(value || '');
+  for (let round = 0; round < 10; round += 1) {
+    const next = safeDecodeRequestPath(decoded);
+    if (next === decoded) break;
+    decoded = next;
+  }
+  return decoded;
+}
+
+function normalizedPlansPath(req, rawOverride) {
+  let raw = rawOverride == null
+    ? String((req && (req.originalUrl || req.url)) || '/')
+    : String(rawOverride);
   const query = raw.indexOf('?');
   if (query !== -1) raw = raw.slice(0, query);
   const hash = raw.indexOf('#');
   if (hash !== -1) raw = raw.slice(0, hash);
-  let decoded = safeDecodeRequestPath(raw).replace(/\\/g, '/').toLowerCase();
+  let decoded = decodeRequestPathRepeatedly(raw).replace(/\\/g, '/').toLowerCase();
   if (!decoded.startsWith('/')) decoded = '/' + decoded;
   decoded = decoded.replace(/\/{2,}/g, '/');
   const out = [];
@@ -1645,9 +1660,20 @@ function normalizedPlansPath(req) {
   return '/' + out.join('/');
 }
 
-function requestTargetsPlansData(req) {
-  const normalized = normalizedPlansPath(req);
+function plansDataPath(normalized) {
   return normalized === '/data/plans' || normalized.startsWith('/data/plans/');
+}
+
+function requestTargetsPlansData(req) {
+  if (plansDataPath(normalizedPlansPath(req))) return true;
+  let expressPath = '';
+  try {
+    expressPath = req && typeof req.path === 'string' ? req.path : '';
+  } catch (err) {
+    expressPath = '';
+  }
+  if (!expressPath) return false;
+  return plansDataPath(normalizedPlansPath(req, expressPath));
 }
 
 app.use((req, res, next) => {
