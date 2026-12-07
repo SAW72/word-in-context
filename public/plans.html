@@ -56,7 +56,22 @@
       text-decoration: none;
       letter-spacing: 0.02em;
     }
-    .logo { min-width: 0; }
+    .logo {
+      min-width: 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .back {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+    .back a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
     .header-read { flex: 0 0 auto; white-space: nowrap; }
     .header-read {
       color: #fff;
@@ -275,7 +290,13 @@
           });
           return;
         }
-        var id = decodeURIComponent(parts[1]);
+        var id;
+        try {
+          id = decodeURIComponent(parts[1]);
+        } catch (err) {
+          show('<h1>Reading plans</h1><p class="status">This reading plan is not available.</p><p class="back"><a href="/plans">All reading plans</a></p>');
+          return;
+        }
         if (parts.length === 4 && parts[2] === 'day') {
           loadJson('/api/plans/' + encodeURIComponent(id) + '/days/' + encodeURIComponent(parts[3]))
             .then(renderDay)
