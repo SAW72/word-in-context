@@ -1456,6 +1456,17 @@ app.get(/^\/read\/([A-Za-z0-9 .%-]{1,40})\/(\d{1,3})(?:\/(\d{1,3}))?\/?$/, (req,
   res.status(302).set('Location', location).end();
 });
 
+function sendPlansPage(req, res) {
+  res.set('X-Robots-Tag', 'noindex');
+  res.set('Cache-Control', 'no-store');
+  res.type('html');
+  res.sendFile(path.join(__dirname, 'public', 'plans.html'));
+}
+
+app.get('/plans', sendPlansPage);
+app.get('/plans/:id/day/:n', sendPlansPage);
+app.get('/plans/:id', sendPlansPage);
+
 // Pre-generated Bible audio (MP3s produced by scripts/generate-bible-audio.mjs)
 const AUDIO_DIR = process.env.AUDIO_STORAGE_PATH
   ? path.dirname(process.env.AUDIO_STORAGE_PATH)
