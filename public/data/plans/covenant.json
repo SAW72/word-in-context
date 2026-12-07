@@ -1,7 +1,7 @@
 {
   "id": "covenant",
   "title": "Covenant: God's Binding Word",
-  "subtitle": "From berit to diatheke — what covenant means, how God makes it, and why you don't make your own",
+  "subtitle": "From berit to diatheke: what covenant means, how God makes it, and why you don't make your own",
   "status": "draft",
   "duration_days": 15,
   "theme": "covenant-theology",
@@ -9,16 +9,16 @@
     {
       "term": "Human Covenant (berit between people)",
       "definition": "A mutual binding agreement between two parties, initiated by one or both, sealed with an oath or sign, carrying obligation on both sides. Examples: marriage (Malachi 2:14), Jonathan and David (1 Samuel 18:3), Jacob and Laban (Genesis 31:44). Both parties stand equally before the terms.",
-      "in_context": "A covenant between humans is always reciprocal — each party can break it, and the sign marks the shared obligation."
+      "in_context": "A covenant between humans is always reciprocal: each party can break it, and the sign marks the shared obligation."
     },
     {
       "term": "God's Covenant with Man (berit from God)",
-      "definition": "A binding relationship initiated unilaterally by God, who binds himself by oath while the human receives. Sealed with a sign (rainbow, circumcision, blood). The New Testament writers chose diatheke — the term for a one-sided disposition — over syntheke, the mutual-compact word they had available and rejected.",
+      "definition": "A binding relationship initiated unilaterally by God, who binds himself by oath while the human receives. Sealed with a sign (rainbow, circumcision, blood). The New Testament writers chose diatheke (the term for a one-sided disposition) over syntheke, the mutual-compact word they had available and rejected.",
       "in_context": "God's covenant is not a negotiation. He passes between the pieces alone (Genesis 15); Abram sleeps. The human's role is reception and trust, not equal partnership."
     },
     {
       "term": "Context",
-      "definition": "Reading a passage by its own words, grammar, literary setting, and audience — asking what the text states, implies, or leaves open — rather than importing a framework from outside the passage. In context: the claim arises from the text itself. Out of context: the claim is brought to the text.",
+      "definition": "Reading a passage by its own words, grammar, literary setting, and audience (asking what the text states, implies, or leaves open) rather than importing a framework from outside the passage. In context: the claim arises from the text itself. Out of context: the claim is brought to the text.",
       "in_context": "Every day in this plan carries an in_context field stating what the passage itself supports and what it does not."
     }
   ],
@@ -26,106 +26,106 @@
     {
       "day": 1,
       "reference": "Genesis 6:18",
-      "focus": "God first uses the word berit — covenant — with Noah. Unilateral: God establishes, Noah receives.",
-      "greek_hebrew": ["berit (בְּרִית) — covenant", "qum (קוּם) — to establish, raise up"],
+      "focus": "God first uses the word berit (covenant) with Noah. Unilateral: God establishes, Noah receives.",
+      "greek_hebrew": ["berit (בְּרִית): covenant", "qum (קוּם): to establish, raise up"],
       "in_context": "The text states God initiates and binds himself; it does not describe Noah negotiating terms."
     },
     {
       "day": 2,
       "reference": "Genesis 9:8-17",
-      "focus": "The sign of the bow in the cloud — God's unilateral promise never to destroy the earth by flood again.",
-      "greek_hebrew": ["berit", "ot (אוֹת) — sign"],
+      "focus": "The sign of the bow in the cloud: God's unilateral promise never to destroy the earth by flood again.",
+      "greek_hebrew": ["berit", "ot (אוֹת): sign"],
       "in_context": "The rainbow is God's sign to himself and to creation, not a condition placed on humanity."
     },
     {
       "day": 3,
       "reference": "Genesis 15:1-21",
-      "focus": "The covenant cutting — Abram sleeps while God alone passes between the pieces, binding himself to the promise.",
-      "greek_hebrew": ["karat berit (כָּרַת בְּרִית) — to cut a covenant", "berit"],
-      "in_context": "The text explicitly shows one party (God) walking the pieces while the other (Abram) is in a deep sleep — unilateral obligation."
+      "focus": "The covenant cutting: Abram sleeps while God alone passes between the pieces, binding himself to the promise.",
+      "greek_hebrew": ["karat berit (כָּרַת בְּרִית): to cut a covenant", "berit"],
+      "in_context": "The text explicitly shows one party (God) walking the pieces while the other (Abram) is in a deep sleep: unilateral obligation."
     },
     {
       "day": 4,
       "reference": "Genesis 17:1-14",
       "focus": "Circumcision as the sign of the covenant with Abraham and his offspring.",
-      "greek_hebrew": ["berit", "ot — sign", "basar (בָּשָׂר) — flesh"],
+      "greek_hebrew": ["berit", "ot: sign", "basar (בָּשָׂר): flesh"],
       "in_context": "The sign marks the body; the covenant's substance is God's promise of offspring and land, not the cutting itself."
     },
     {
       "day": 5,
       "reference": "1 Samuel 18:3",
-      "focus": "Jonathan and David — a human covenant between equals, sealed with Jonathan's robe and weapons.",
+      "focus": "Jonathan and David: a human covenant between equals, sealed with Jonathan's robe and weapons.",
       "greek_hebrew": ["berit"],
       "in_context": "Contrast with God's covenants: here both parties act, both give, both can keep or break. This is the human pattern."
     },
     {
       "day": 6,
       "reference": "Exodus 19:5-6",
-      "focus": "A kingdom of priests and a holy nation — God's covenant offer at Sinai, conditional on obedience.",
-      "greek_hebrew": ["berit", "segullah (סְגֻלָּה) — treasured possession"],
-      "in_context": "The text presents this as God's conditional proposal, not an accomplished fact — 'if you will indeed obey.'"
+      "focus": "A kingdom of priests and a holy nation: God's covenant offer at Sinai, conditional on obedience.",
+      "greek_hebrew": ["berit", "segullah (סְגֻלָּה): treasured possession"],
+      "in_context": "The text presents this as God's conditional proposal, not an accomplished fact: 'if you will indeed obey.'"
     },
     {
       "day": 7,
       "reference": "Exodus 24:1-11",
-      "focus": "The blood of the covenant thrown on the people — ratification by sacrifice.",
-      "greek_hebrew": ["berit", "dam (דָּם) — blood"],
-      "in_context": "The text shows Moses reading the Book of the Covenant aloud and the people answering before the blood is applied — hearing precedes sealing."
+      "focus": "The blood of the covenant thrown on the people: ratification by sacrifice.",
+      "greek_hebrew": ["berit", "dam (דָּם): blood"],
+      "in_context": "The text shows Moses reading the Book of the Covenant aloud and the people answering before the blood is applied. Hearing precedes sealing."
     },
     {
       "day": 8,
       "reference": "Deuteronomy 28; 30:15-20",
-      "focus": "Blessings, curses, and the choice set before Israel — life and death, blessing and curse.",
-      "greek_hebrew": ["berit", "bachar (בָּחַר) — to choose"],
+      "focus": "Blessings, curses, and the choice set before Israel: life and death, blessing and curse.",
+      "greek_hebrew": ["berit", "bachar (בָּחַר): to choose"],
       "in_context": "The text frames covenant as a real choice with real consequences, not a formality."
     },
     {
       "day": 9,
       "reference": "Jeremiah 31:31-34",
-      "focus": "The new covenant promised — written on the heart, not on stone; all will know the Lord.",
-      "greek_hebrew": ["berit chadashah (בְּרִית חֲדָשָׁה) — new covenant"],
-      "in_context": "The text contrasts this with the Sinai covenant that Israel broke — the newness is internal, not merely renewed terms."
+      "focus": "The new covenant promised: written on the heart, not on stone; all will know the Lord.",
+      "greek_hebrew": ["berit chadashah (בְּרִית חֲדָשָׁה): new covenant"],
+      "in_context": "The text contrasts this with the Sinai covenant that Israel broke. The newness is internal, not merely renewed terms."
     },
     {
       "day": 10,
       "reference": "Luke 22:20",
-      "focus": "The cup of the new covenant in Christ's blood — Jesus applies Jeremiah's promise to himself.",
-      "greek_hebrew": ["diatheke (διαθήκη) — the Greek term chosen for covenant"],
-      "in_context": "Luke records Jesus using diatheke, not syntheke — the one-sided disposition word, matching the unilateral pattern of Genesis 15."
+      "focus": "The cup of the new covenant in Christ's blood: Jesus applies Jeremiah's promise to himself.",
+      "greek_hebrew": ["diatheke (διαθήκη): the Greek term chosen for covenant"],
+      "in_context": "Luke records Jesus using diatheke, not syntheke: the one-sided disposition word, matching the unilateral pattern of Genesis 15."
     },
     {
       "day": 11,
       "reference": "2 Corinthians 3:1-18",
-      "focus": "The ministry of the Spirit versus letters on stone — the new covenant's superiority.",
-      "greek_hebrew": ["diatheke", "pneuma (πνεῦμα) — Spirit", "gramma (γράμμα) — letter"],
+      "focus": "The ministry of the Spirit versus letters on stone: the new covenant's superiority.",
+      "greek_hebrew": ["diatheke", "pneuma (πνεῦμα): Spirit", "gramma (γράμμα): letter"],
       "in_context": "Paul contrasts the covenant's mode of operation (Spirit writing on hearts) with the old mode (letters on stone), not the covenant's validity."
     },
     {
       "day": 12,
       "reference": "Hebrews 8:1-13",
-      "focus": "The old covenant made obsolete — the new enacted on better promises.",
-      "greek_hebrew": ["diatheke", "palaioo (παλαιόω) — to make old, obsolete"],
-      "in_context": "Hebrews quotes Jeremiah 31 in full and concludes the first covenant is obsolete — the text itself draws the line."
+      "focus": "The old covenant made obsolete: the new enacted on better promises.",
+      "greek_hebrew": ["diatheke", "palaioo (παλαιόω): to make old, obsolete"],
+      "in_context": "Hebrews quotes Jeremiah 31 in full and concludes the first covenant is obsolete. The text itself draws the line."
     },
     {
       "day": 13,
       "reference": "Hebrews 9:11-22",
-      "focus": "Blood required for covenant ratification — without shedding of blood, no forgiveness.",
-      "greek_hebrew": ["diatheke", "haima (αἷμα) — blood"],
+      "focus": "Blood required for covenant ratification: without shedding of blood, no forgiveness.",
+      "greek_hebrew": ["diatheke", "haima (αἷμα): blood"],
       "in_context": "The text grounds the necessity of Christ's blood in the covenant pattern established in Exodus 24."
     },
     {
       "day": 14,
       "reference": "Galatians 3:1-29",
-      "focus": "Abraham's seed and the promise to all nations — the covenant fulfilled in Christ, received by faith.",
-      "greek_hebrew": ["diatheke", "sperma (σπέρμα) — seed", "pistis (πίστις) — faith"],
-      "in_context": "Paul argues from Genesis 15 that the promise preceded the law by 430 years — the covenant of promise is not annulled by law."
+      "focus": "Abraham's seed and the promise to all nations: the covenant fulfilled in Christ, received by faith.",
+      "greek_hebrew": ["diatheke", "sperma (σπέρμα): seed", "pistis (πίστις): faith"],
+      "in_context": "Paul argues from Genesis 15 that the promise preceded the law by 430 years. The covenant of promise is not annulled by law."
     },
     {
       "day": 15,
       "reference": "Matthew 5:33-37; James 5:12",
-      "focus": "Jesus and James both shut down oath-making — let your yes be yes. The new covenant ends human covenant-cutting because the covenant is God's to make.",
-      "greek_hebrew": ["horkos (ὅρκος) — oath", "diatheke"],
+      "focus": "Jesus and James both shut down oath-making: let your yes be yes. The new covenant ends human covenant-cutting because the covenant is God's to make.",
+      "greek_hebrew": ["horkos (ὅρκος): oath", "diatheke"],
       "in_context": "The text does not prohibit all speech; it prohibits invoking God's name to bind yourself. The covenant-maker is God alone."
     }
   ]
