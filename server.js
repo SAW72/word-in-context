@@ -27,6 +27,11 @@ const {
   selectStudyOrderRefs,
 } = require('./lib/scripture-refs');
 const {
+  listPlans,
+  getPlan,
+  getPlanDay,
+} = require('./lib/plans');
+const {
   normalizeFetchedSources,
   formatGroundingBlocks,
   hasOriginalGreekBlock,
@@ -1451,6 +1456,17 @@ app.get(/^\/read\/([A-Za-z0-9 .%-]{1,40})\/(\d{1,3})(?:\/(\d{1,3}))?\/?$/, (req,
   res.status(302).set('Location', location).end();
 });
 
+function sendPlansPage(req, res) {
+  res.set('X-Robots-Tag', 'noindex');
+  res.set('Cache-Control', 'no-store');
+  res.type('html');
+  res.sendFile(path.join(__dirname, 'public', 'plans.html'));
+}
+
+app.get('/plans', sendPlansPage);
+app.get('/plans/:id/day/:n', sendPlansPage);
+app.get('/plans/:id', sendPlansPage);
+
 // Pre-generated Bible audio (MP3s produced by scripts/generate-bible-audio.mjs)
 const AUDIO_DIR = process.env.AUDIO_STORAGE_PATH
   ? path.dirname(process.env.AUDIO_STORAGE_PATH)
@@ -1598,6 +1614,73 @@ app.get('/share/:id', (req, res) => {
   ${isCrawler ? '' : '<script src="/share-redirect.js"></script>'}
 </body>
 </html>`);
+});
+
+// Draft plans live under public/data/plans. Block that tree before static
+// so a draft JSON file cannot be fetched or cached as a public asset.
+// Absolute-form targets keep the full URL in req.url, while express.static
+// serves req.path. Percent-decoding runs in a loop so a second or third
+// encoding of the same path still matches this tree.
+function safeDecodeRequestPath(value) {
+  return String(value || '').replace(/%([0-9A-Fa-f]{2})/g, (match, hex) => {
+    return String.fromCharCode(parseInt(hex, 16));
+  });
+}
+
+function decodeRequestPathRepeatedly(value) {
+  let decoded = String(value || '');
+  for (let round = 0; round < 10; round += 1) {
+    const next = safeDecodeRequestPath(decoded);
+    if (next === decoded) break;
+    decoded = next;
+  }
+  return decoded;
+}
+
+function normalizedPlansPath(req, rawOverride) {
+  let raw = rawOverride == null
+    ? String((req && (req.originalUrl || req.url)) || '/')
+    : String(rawOverride);
+  const query = raw.indexOf('?');
+  if (query !== -1) raw = raw.slice(0, query);
+  const hash = raw.indexOf('#');
+  if (hash !== -1) raw = raw.slice(0, hash);
+  let decoded = decodeRequestPathRepeatedly(raw).replace(/\\/g, '/').toLowerCase();
+  if (!decoded.startsWith('/')) decoded = '/' + decoded;
+  decoded = decoded.replace(/\/{2,}/g, '/');
+  const out = [];
+  for (const part of decoded.split('/')) {
+    if (part === '' || part === '.') continue;
+    if (part === '..') {
+      out.pop();
+      continue;
+    }
+    out.push(part);
+  }
+  return '/' + out.join('/');
+}
+
+function plansDataPath(normalized) {
+  return normalized === '/data/plans' || normalized.startsWith('/data/plans/');
+}
+
+function requestTargetsPlansData(req) {
+  if (plansDataPath(normalizedPlansPath(req))) return true;
+  let expressPath = '';
+  try {
+    expressPath = req && typeof req.path === 'string' ? req.path : '';
+  } catch (err) {
+    expressPath = '';
+  }
+  if (!expressPath) return false;
+  return plansDataPath(normalizedPlansPath(req, expressPath));
+}
+
+app.use((req, res, next) => {
+  if (!requestTargetsPlansData(req)) return next();
+  res.set('Cache-Control', 'no-store');
+  res.set('X-Robots-Tag', 'noindex');
+  res.status(404).type('text/plain').send('Not found');
 });
 
 // Static assets (for any future images/css if split)
@@ -3693,6 +3776,49 @@ app.post('/api/chat', (req, res, next) => {
     const status = err?.status && err.status >= 400 && err.status < 600 ? err.status : 503;
     res.status(status).json({ error: formatXaiError(err) });
   }
+});
+
+function markPlansAdmin(req) {
+  req.isAdmin = peekAdminAuth(req) === true;
+  return req;
+}
+
+function plansNoStore(res) {
+  res.set('Cache-Control', 'no-store');
+  res.set('X-Robots-Tag', 'noindex');
+}
+
+function planListItem(plan) {
+  const days = Array.isArray(plan && plan.days) ? plan.days : [];
+  return {
+    id: plan.id,
+    title: plan.title,
+    subtitle: plan.subtitle,
+    status: plan.status,
+    duration_days: plan.duration_days,
+    theme: plan.theme,
+    day_count: days.length,
+  };
+}
+
+// Read-only. setPlanStatus stays unwired: a live write would not survive a deploy.
+app.get('/api/plans', (req, res) => {
+  plansNoStore(res);
+  res.json({ plans: listPlans(markPlansAdmin(req)).map(planListItem) });
+});
+
+app.get('/api/plans/:id/days/:n', (req, res) => {
+  plansNoStore(res);
+  const result = getPlanDay(markPlansAdmin(req), req.params.id, req.params.n);
+  if (!result) return res.status(404).json({ error: 'Not found' });
+  res.json(result);
+});
+
+app.get('/api/plans/:id', (req, res) => {
+  plansNoStore(res);
+  const plan = getPlan(markPlansAdmin(req), req.params.id);
+  if (!plan) return res.status(404).json({ error: 'Not found' });
+  res.json(plan);
 });
 
 // Public uptime probe. Render only needs 200. No deploy, model, or key flags.
