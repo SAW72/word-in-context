@@ -3528,9 +3528,10 @@ app.get('/success', (req, res) => {
 
 // Login page that handles magic token and stores it for the app.
 // The token is read in public/login-verify.js from the query string.
+// No token: send the visitor to the home login modal. Token present: same page as before.
 app.get('/login', (req, res) => {
   if (!req.query.token) {
-    return res.send('<p>No token provided. <a href="/">Go to The Word in Context</a></p>');
+    return res.redirect(302, '/?auth=login');
   }
   res.send(`
     <html><head><title>Logging in — The Word in Context</title></head><body style="font-family:sans-serif;padding:40px;max-width:520px;margin:0 auto;">
@@ -3539,6 +3540,14 @@ app.get('/login', (req, res) => {
     <script src="/login-verify.js"></script>
     </body></html>
   `);
+});
+
+// Public signup and register URLs open the home trial form. Fixed local targets only.
+app.get('/signup', (req, res) => {
+  res.redirect(302, '/?auth=signup');
+});
+app.get('/register', (req, res) => {
+  res.redirect(302, '/?auth=signup');
 });
 
 // === Main chat endpoint (secure proxy) ===
@@ -3822,9 +3831,12 @@ app.get('/api/plans/:id', (req, res) => {
 });
 
 // Public uptime probe. Render only needs 200. No deploy, model, or key flags.
-app.get('/api/health', (req, res) => {
+function sendPublicHealth(req, res) {
   res.json({ ok: true });
-});
+}
+app.get('/api/health', sendPublicHealth);
+// Domain-level alias. Same body as /api/health. Not under /api, so the /api limiter does not apply.
+app.get('/health', sendPublicHealth);
 
 // Same detail the public probe used to return. Admin JWT, same as other /api/admin routes.
 app.get('/api/admin/health', (req, res) => {

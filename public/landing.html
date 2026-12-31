@@ -1418,6 +1418,21 @@ One free preview question, then log in for unlimited study
 
     addPasswordToggles();
 
+    // /login, /signup, and /register land here as /?auth=login or /?auth=signup.
+    const authIntent = new URLSearchParams(location.search).get('auth');
+    if (authIntent === 'login') {
+      showLoginModal();
+    } else if (authIntent === 'signup') {
+      const signupSection = document.getElementById('signup');
+      const trialEmail = document.getElementById('trial-email');
+      if (signupSection && typeof signupSection.scrollIntoView === 'function') {
+        signupSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      if (trialEmail) {
+        setTimeout(function() { trialEmail.focus(); }, 50);
+      }
+    }
+
     const askJohnBtn = document.getElementById('btn-ask-john');
     if (askJohnBtn) {
       askJohnBtn.addEventListener('click', function(e) {
